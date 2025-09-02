@@ -1,0 +1,18 @@
+[
+    {
+      "_id": {"$oid": "65001a1b2c3d4e5f67890170"},
+      "bookingId": {"$oid": "65001a1b2c3d4e5f67890130"},
+      "amount": 1999,
+      "status": "successful",
+      "transactionId": "pi_3NqKbX2eZvKYlo2C1gH1F9Xm",
+      "createdAt": {"$date": "2025-08-25T10:05:00Z"}
+    },
+    {
+      "_id": {"$oid": "65001a1b2c3d4e5f67890171"},
+      "bookingId": {"$oid": "65001a1b2c3d4e5f67890131"},
+      "amount": 2499,
+      "status": "initiated",
+      "transactionId": "pi_3NqKbX2eZvKYlo2C1gH1F9Xn",
+      "createdAt": {"$date": "2025-09-01T14:35:00Z"}
+    }
+]

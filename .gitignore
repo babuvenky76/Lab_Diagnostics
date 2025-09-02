@@ -1,0 +1,77 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+coverage/
+coverage-final.json
+
+# Next.js
+.frontend.next/
+.next/
+out/
+
+# Frontend/Backend node_modules (explicit)
+/backend/node_modules/
+/frontend/node_modules/
+
+# Docker
+docker-compose.override.yml
+docker-compose.prod.yml
+*.dockerfile
+Dockerfile*
+.dockerignore
+
+# OS files
+.DS_Store
+
+
+# Ignore infra files
+infra/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors/IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Databases
+*.sqlite
+*.db
+mongo-data/
+db-data/
+
+# Reports and uploads
+reports/
+uploads/
+
+# Temporary
+tmp/
+temp/
+
+# Misc
+*.pem
+*.key
+
+# Ignore local VS Code settings
+.vscode/

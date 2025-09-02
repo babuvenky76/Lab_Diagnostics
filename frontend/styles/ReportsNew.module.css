@@ -1,0 +1,200 @@
+.container {
+  padding: 1rem;
+}
+
+.pageHeader {
+  margin-bottom: 2rem;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--metal-text-primary);
+}
+
+.pageHeader p {
+  margin: 0.5rem 0 0;
+  color: var(--metal-text-secondary);
+}
+
+.filterSection {
+  background: var(--metal-background-light);
+  border: 1px solid var(--metal-border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  margin: 1rem 0 2rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.filterGroup:first-child {
+  flex: 1;
+  max-width: 400px;
+}
+
+.filterGroup:nth-child(2) {
+  flex: 2;
+  max-width: 500px;
+}
+
+.filterGroup:last-child {
+  flex: 1;
+  max-width: 250px;
+}
+
+.detailLabel {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--metal-text-secondary);
+  width: 100px;
+  margin-right: 1rem;
+}
+
+.metalInput,
+.metalSelect {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--metal-border);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--metal-text-primary);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.metalInput:focus,
+.metalSelect:focus {
+  outline: none;
+  border-color: var(--metal-primary);
+  box-shadow: 0 0 0 2px rgba(var(--metal-primary-rgb), 0.1);
+}
+
+.metalInput::placeholder {
+  color: var(--metal-text-secondary);
+  opacity: 0.7;
+}
+
+.metalSelect {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.dateInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.dateInputs .metalInput {
+  flex: 1;
+  min-width: 140px;
+}
+
+.dateSeparator {
+  color: var(--metal-text-secondary);
+  font-size: 0.875rem;
+  padding: 0 0.5rem;
+  flex: 0 0 auto;
+}
+
+.reportList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--metal-border);
+}
+
+.detailItem:last-child {
+  border-bottom: none;
+}
+
+.detailValue {
+  font-weight: 500;
+  color: var(--metal-text-primary);
+  flex: 1;
+}
+
+.message {
+  text-align: center;
+  padding: 2rem;
+  color: var(--metal-text-secondary);
+}
+
+.message.error {
+  color: var(--metal-error);
+}
+
+.message.noData h2 {
+  color: var(--metal-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 1200px) {
+  .filterSection {
+    gap: 1.5rem;
+  }
+  
+  .filterGroup,
+  .filterGroup:first-child,
+  .filterGroup:nth-child(2),
+  .filterGroup:last-child {
+    flex: 1 1 calc(50% - 1rem);
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageHeader h1 {
+    font-size: 1.5rem;
+  }
+
+  .filterSection {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+  
+  .filterGroup,
+  .filterGroup:first-child,
+  .filterGroup:nth-child(2),
+  .filterGroup:last-child {
+    width: 100%;
+    flex: none;
+  }
+  
+  .dateInputs {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .dateInputs .metalInput {
+    width: 100%;
+  }
+  
+  .dateSeparator {
+    display: none;
+  }
+}

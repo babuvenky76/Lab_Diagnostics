@@ -1,0 +1,74 @@
+[
+    {
+      "_id": {"$oid": "65001a1b2c3d4e5f67890132"},
+      "patientId": {"$oid": "65001a1b2c3d4e5f67890123"},
+      "bookingId": {"$oid": "65001a1b2c3d4e5f67890130"},
+      "testName": "Complete Blood Count",
+      "category": "Hematology",
+      "doctorName": "Dr. Sarah Johnson",
+      "date": {"$date": "2025-08-28T15:00:00Z"},
+      "status": "completed",
+      "fileUrl": "/reports/cbc_john_doe_20250828.pdf",
+      "results": {
+        "hemoglobin": {
+          "value": 14.5,
+          "unit": "g/dL",
+          "range": "13.5-17.5",
+          "status": "normal"
+        },
+        "wbc": {
+          "value": 7500,
+          "unit": "cells/mcL",
+          "range": "4500-11000",
+          "status": "normal"
+        },
+        "platelets": {
+          "value": 250000,
+          "unit": "cells/mcL",
+          "range": "150000-450000",
+          "status": "normal"
+        }
+      },
+      "createdAt": {"$date": "2025-08-28T15:00:00Z"},
+      "updatedAt": {"$date": "2025-08-28T15:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "65001a1b2c3d4e5f67890133"},
+      "patientId": {"$oid": "65001a1b2c3d4e5f67890123"},
+      "bookingId": {"$oid": "65001a1b2c3d4e5f67890130"},
+      "testName": "Lipid Profile",
+      "category": "Biochemistry",
+      "doctorName": "Dr. Sarah Johnson",
+      "date": {"$date": "2025-08-28T15:00:00Z"},
+      "status": "completed",
+      "fileUrl": "/reports/lipid_john_doe_20250828.pdf",
+      "results": {
+        "totalCholesterol": {
+          "value": 180,
+          "unit": "mg/dL",
+          "range": "125-200",
+          "status": "normal"
+        },
+        "hdl": {
+          "value": 55,
+          "unit": "mg/dL",
+          "range": ">40",
+          "status": "normal"
+        },
+        "ldl": {
+          "value": 110,
+          "unit": "mg/dL",
+          "range": "<130",
+          "status": "normal"
+        },
+        "triglycerides": {
+          "value": 150,
+          "unit": "mg/dL",
+          "range": "<200",
+          "status": "normal"
+        }
+      },
+      "createdAt": {"$date": "2025-08-28T15:00:00Z"},
+      "updatedAt": {"$date": "2025-08-28T15:00:00Z"}
+    }
+]

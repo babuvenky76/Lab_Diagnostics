@@ -1,0 +1,381 @@
+Business Requirement Documents
+SPEC-1 Diagnostic Lab Web Application
+Background: A diagnostic laboratory seeks to modernize its customer experience via a web application compatible with desktop and mobile. Customers can register/log in, book health packages, and securely download test reports.
+Assumptions:
+* Primary users are patients.
+* Integration with existing backend via APIs.
+* Reports delivered as PDFs.
+* Expected ~50 customers/month.
+* Multiple roles: customers, lab staff, administrators.
+Requirements (Must have):
+1. Customer registration, login, logout
+2. Token-based authentication
+3. View/download PDF test reports
+4. Responsive landing page
+5. Side navigation menu
+6. Display health packages
+7. Book packages
+8. Role-based access control
+9. Email notifications (booking, report availability)
+10. Basic analytics/dashboard
+11. Search/filter packages
+12. Customer profile (info, booking history)
+13. Online payment integration
+14. Advanced reporting/analytics
+15. Download personal details and booking history as PDF
+16. WhatsApp messaging via Twilio API
+17. Report comparison/scoring for chronic patients
+18. Automated alert (SMS/WhatsApp/Email) when report ready
+19. API integration with LIMS using UMR/VHID/Mobile keys
+20. Customer feedback/testimony page
+21. Quick report download via UHID and verification code
+Method:
+* LIMS Integration: Scheduled Express.js job to fetch reports from LIMS API by UMR/VHID/Mobile, store PDFs and metadata locally.
+* Frontend: Next.js PWA, static via GitHub Pages or local server, Tailwind CSS.
+* Backend: Node.js + Express.js as local service, JWT auth.
+* Database: SQLite locally, tables: users, bookings, reports, report_comparison, feedback.
+* File storage: Local reports folder.
+* Email: Self-hosted SMTP or Mailgun.
+* WhatsApp & SMS: Twilio API.
+* Payments: Stripe.
+* Analytics: Metabase Docker on local.
+* CI/CD & Backup: GitHub for code, nightly script for SQLite + reports backup.
+Workflows:
+1. Report Comparison & Dispatch: a. Parse metrics on upload. b. Compute score diffs. c. Store in report_comparison. d. Generate secure link, send alerts via Email, WhatsApp, SMS. e. Display comparison chart in profile.
+2. Feedback & Testimonial: a. Customer submits rating/comments. b. Store in feedback table. c. Display on feedback page; admin approval. d. Notify admins on new submission.
+3. Quick Download: a. Customer enters UHID + verification code. b. Validate against SQLite. c. Return pre-signed link to latest report. d. Rate-limit/CAPTCHA for security.
+
+
+
+# Diagnostic Lab Patient Portal – Technical Design & Architecture
+
+## 1. Repository Title
+
+**GitHub Repo Name:** `diagnostic-lab-patient-portal`
+
+---
+
+## 2. Folder Structure
+
+```
+diagnostic-lab-patient-portal/
+│── docs/                       # Requirement docs, API contracts, diagrams
+│── infra/                      # IaC, Docker, deployment scripts, GitHub Actions
+│── config/                     # Environment configs & parameter files
+│   ├── default.json
+│   ├── development.json
+│   ├── production.json
+│── backend/                    # Node.js + Express.js API
+│   ├── src/
+│   │   ├── api/                # Route handlers (auth, booking, reports)
+│   │   ├── models/             # Mongoose schemas (Patients, Bookings, Reports)
+│   │   ├── services/           # Business logic (LIMS, payments, messaging)
+│   │   ├── jobs/               # Cron jobs (LIMS fetch, backups)
+│   │   ├── middleware/         # Auth, logging, error handling
+│   │   ├── utils/              # Helpers (PDF, email, Twilio wrappers)
+│   │   └── app.js              # Express app entry
+│   ├── tests/                  # Jest/Supertest unit + integration tests
+│   └── package.json
+│── frontend/                   # Next.js PWA
+│   ├── pages/                  # Next.js routes
+│   ├── components/             # Reusable UI elements
+│   ├── hooks/                  # React hooks
+│   ├── services/               # API client code
+│   ├── styles/                 # Tailwind config
+│   └── package.json
+│── analytics/                  # Metabase docker-compose setup
+│── scripts/                    # Backup, deployment, utility scripts
+│── .env.example                # Environment variable template
+│── docker-compose.yml
+│── README.md
+```
+
+---
+
+## 3. Tech Stack
+
+### Frontend
+
+* **Next.js (PWA)** for SEO & SSR
+* **TailwindCSS + shadcn/ui** for modern responsive UI
+* **Chart.js / Recharts** for visualizations
+
+### Backend
+
+* **Node.js + Express.js** for REST APIs
+* **Mongoose** for MongoDB ODM
+* **JWT Auth** for secure sessions
+* **node-cron** for scheduled LIMS jobs
+
+### Database
+
+* **MongoDB Atlas** (managed, cloud-native)
+* Local/test → MongoDB Docker container
+
+### Integrations
+
+* **Stripe** (Payments)
+* **Twilio API** (SMS/WhatsApp)
+* **Nodemailer / Mailgun** (Emails)
+* **PDFKit / Puppeteer** (PDF reports)
+
+### Analytics
+
+* **Metabase (Dockerized)** for dashboards
+
+### Infra
+
+* **Docker & docker-compose** for containerization
+* **GitHub Actions** for CI/CD pipeline
+* **Nightly Backup** scripts for Atlas (mongodump → S3/Blob)
+
+---
+
+## 4. MongoDB Schema Design (Mongoose)
+
+### Patient
+
+```js
+const PatientSchema = new mongoose.Schema({
+  name: String,
+  email: { type: String, unique: true },
+  phone: String,
+  dob: Date,
+  gender: String,
+  address: String,
+  createdAt: { type: Date, default: Date.now }
+});
+```
+
+### Booking
+
+```js
+const BookingSchema = new mongoose.Schema({
+  patientId: { type: mongoose.Schema.Types.ObjectId, ref: 'Patient' },
+  testType: String,
+  date: Date,
+  status: { type: String, enum: ["scheduled", "completed", "cancelled"] },
+  paymentStatus: { type: String, enum: ["pending", "paid"] },
+  createdAt: { type: Date, default: Date.now }
+});
+```
+
+### Report
+
+```js
+const ReportSchema = new mongoose.Schema({
+  bookingId: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking' },
+  patientId: { type: mongoose.Schema.Types.ObjectId, ref: 'Patient' },
+  fileUrl: String, // link to S3 / file server
+  uploadedAt: { type: Date, default: Date.now }
+});
+```
+
+### Payment
+
+```js
+const PaymentSchema = new mongoose.Schema({
+  bookingId: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking' },
+  amount: Number,
+  status: { type: String, enum: ["initiated", "successful", "failed"] },
+  transactionId: String,
+  createdAt: { type: Date, default: Date.now }
+});
+```
+
+---
+
+## 5. CI/CD with GitHub Actions
+
+### Workflow: `.github/workflows/ci-cd.yml`
+
+* **Trigger:** Push/PR to `main`
+* **Steps:**
+
+  1. Run backend & frontend tests
+  2. Build Docker images (backend + frontend)
+  3. Push to DockerHub/GHCR
+  4. Deploy via SSH (docker-compose pull + up)
+
+### MongoDB Integration
+
+* In **CI (tests)** → Use MongoDB container service
+* In **Production** → Use Atlas URI via GitHub Secret `MONGODB_URI`
+
+---
+
+## 6. docker-compose.yml (Production)
+
+```yaml
+version: "3.9"
+services:
+  backend:
+    image: your-docker-user/diagnostic-lab-backend:latest
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
+      JWT_SECRET: ${JWT_SECRET}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      TWILIO_SID: ${TWILIO_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+
+  frontend:
+    image: your-docker-user/diagnostic-lab-frontend:latest
+    restart: always
+    ports:
+      - "3000:3000"
+```
+
+---
+
+## 7. GitHub Secrets
+
+* `MONGODB_URI`
+* `DOCKER_USER` / `DOCKER_PASSWORD`
+* `SERVER_HOST` / `SERVER_USER` / `SERVER_SSH_KEY`
+* `STRIPE_SECRET_KEY`
+* `TWILIO_SID` / `TWILIO_AUTH_TOKEN`
+* `JWT_SECRET`
+
+---
+
+## 8. API Contract (OpenAPI v3.0)
+
+```yaml
+openapi: 3.0.0
+info:
+  title: Diagnostic Lab Patient Portal API
+  version: 1.0.0
+
+servers:
+  - url: https://api.diagnosticlab.com/v1
+
+paths:
+  /patients:
+    post:
+      summary: Register new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Patient'
+      responses:
+        '201':
+          description: Patient created
+    get:
+      summary: List all patients
+      responses:
+        '200':
+          description: OK
+
+  /bookings:
+    post:
+      summary: Create a new booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Booking'
+      responses:
+        '201':
+          description: Booking created
+    get:
+      summary: List bookings by patient
+      parameters:
+        - in: query
+          name: patientId
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+
+  /reports:
+    get:
+      summary: Get reports for a booking
+      parameters:
+        - in: query
+          name: bookingId
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Report list
+
+  /payments:
+    post:
+      summary: Initiate payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
+      responses:
+        '200':
+          description: Payment initiated
+
+components:
+  schemas:
+    Patient:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        dob:
+          type: string
+          format: date
+        gender:
+          type: string
+        address:
+          type: string
+
+    Booking:
+      type: object
+      properties:
+        patientId:
+          type: string
+        testType:
+          type: string
+        date:
+          type: string
+          format: date-time
+        status:
+          type: string
+
+    Report:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        fileUrl:
+          type: string
+
+    Payment:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        amount:
+          type: number
+        status:
+          type: string
+```
+
+---
+
+✅ With this setup:
+
+* Modular structure (frontend, backend, infra separated)
+* MongoDB Atlas integration (scalable, cloud-first)
+* Production-ready CI/CD pipeline with auto-deploy
+* Centralized config & secrets management
+* **OpenAPI contract** for backend APIs

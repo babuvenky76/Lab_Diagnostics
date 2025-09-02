@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: Lab Diagnostics API
+  version: 1.0.0
+  description: OpenAPI specification for Lab Diagnostics backend
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok

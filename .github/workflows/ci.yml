@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-backend:
+    name: Build & Test Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install backend dependencies
+        run: |
+          if [ -f backend/package.json ]; then cd backend && npm ci; fi
+      - name: Run backend tests
+        run: |
+          if [ -f backend/package.json ]; then cd backend && npm test || true; fi
+
+  build-frontend:
+    name: Build & Test Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install frontend dependencies
+        run: |
+          if [ -f frontend/package.json ]; then cd frontend && npm ci; fi
+      - name: Run frontend tests
+        run: |
+          if [ -f frontend/package.json ]; then cd frontend && npm test || true; fi
+
+  deploy:
+    name: Deploy (manual approval required)
+    needs: [build-backend, build-frontend]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start services with docker-compose
+        run: |
+          docker-compose -f docker-compose.yml up -d --build

@@ -1,0 +1,100 @@
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.search-box {
+  grid-column: 1;
+}
+
+.category-filter {
+  grid-column: 2;
+}
+
+.price-filter {
+  grid-column: 3;
+}
+
+.metal-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--metal-text-primary);
+  font-weight: 500;
+}
+
+.metalInput,
+.metalSelect {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--metal-border);
+  border-radius: 0.5rem;
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+}
+
+.pillSelect {
+  cursor: pointer;
+  appearance: none;
+  border-radius: 2rem;
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--metal-border);
+  min-width: 150px;
+  transition: all 0.2s ease;
+}
+
+.pillSelect:hover {
+  border-color: var(--metal-primary);
+  background: var(--metal-background-lighter);
+}
+
+.pillSelect:focus {
+  outline: none;
+  border-color: var(--metal-primary);
+  box-shadow: 0 0 0 2px var(--metal-primary-alpha);
+}
+
+.pillSelect option {
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+  padding: 0.5rem;
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.metal-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--metal-border);
+  border-radius: 0.5rem;
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.metal-button.primary {
+  background: var(--metal-primary);
+  color: white;
+  border-color: var(--metal-primary);
+}
+
+@media (max-width: 1024px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .search-box,
+  .category-filter,
+  .price-filter {
+    grid-column: 1;
+  }
+}

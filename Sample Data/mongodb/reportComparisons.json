@@ -1,0 +1,41 @@
+[
+    {
+      "_id": {"$oid": "65001a1b2c3d4e5f67890160"},
+      "patientId": {"$oid": "65001a1b2c3d4e5f67890123"},
+      "testType": "CBC",
+      "reports": [
+        {
+          "reportId": {"$oid": "65001a1b2c3d4e5f67890140"},
+          "date": {"$date": "2025-08-28T10:00:00Z"},
+          "metrics": {
+            "hemoglobin": 14.2,
+            "wbc": 7500,
+            "rbc": 5.1,
+            "platelets": 250000
+          }
+        },
+        {
+          "reportId": {"$oid": "65001a1b2c3d4e5f67890142"},
+          "date": {"$date": "2025-07-28T10:00:00Z"},
+          "metrics": {
+            "hemoglobin": 13.8,
+            "wbc": 7200,
+            "rbc": 4.9,
+            "platelets": 245000
+          }
+        }
+      ],
+      "analysis": {
+        "trend": "improving",
+        "significantChanges": [
+          {
+            "metric": "hemoglobin",
+            "change": 0.4,
+            "interpretation": "slight improvement within normal range"
+          }
+        ],
+        "recommendations": "Continue current health regimen. All parameters show stable or improving trends."
+      },
+      "createdAt": {"$date": "2025-08-28T15:30:00Z"}
+    }
+]

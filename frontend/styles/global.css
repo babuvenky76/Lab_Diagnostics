@@ -1,0 +1,146 @@
+/* Metal UI Theme Variables */
+:root {
+  --metal-bg: linear-gradient(135deg, #1a1c1e, #2a2d31);
+  --metal-surface: rgba(255,255,255,0.08);
+  --metal-surface-hover: rgba(255,255,255,0.12);
+  --metal-border: rgba(255,255,255,0.1);
+  --metal-text: #fff;
+  --metal-text-secondary: rgba(255,255,255,0.7);
+  --metal-primary: #60a5fa;
+  --metal-primary-hover: #3b82f6;
+  --metal-error: #ef4444;
+  --metal-success: #22c55e;
+  --metal-card-shadow: 0 8px 32px rgba(0,0,0,0.24);
+  --metal-input-bg: rgba(255,255,255,0.05);
+}
+
+/* Base Styles */
+html, body, #__next { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--metal-bg);
+  color: var(--metal-text);
+  line-height: 1.5;
+}
+
+/* Metal UI Components */
+.metal-card {
+  background: var(--metal-surface);
+  border: 1px solid var(--metal-border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--metal-card-shadow);
+}
+
+.metal-button {
+  background: var(--metal-surface);
+  color: var(--metal-text);
+  border: 1px solid var(--metal-border);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.metal-button:hover {
+  background: var(--metal-surface-hover);
+  transform: translateY(-1px);
+}
+
+.metal-button.primary {
+  background: var(--metal-primary);
+  border-color: transparent;
+}
+
+.metal-button.primary:hover {
+  background: var(--metal-primary-hover);
+}
+
+.metal-input {
+  background: var(--metal-input-bg);
+  border: 1px solid var(--metal-border);
+  color: var(--metal-text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.metal-input:focus {
+  border-color: var(--metal-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96,165,250,0.2);
+}
+
+.metal-label {
+  color: var(--metal-text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Layout Helpers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.stack {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.stack.col { flex-direction: column; }
+
+/* Animations */
+.app-fade-in {
+  animation: fadeIn 450ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  .stack { flex-direction: column; align-items: flex-start; }
+  .hero-card { width: 100% !important; }
+  .container { padding: 0 16px; }
+  .metal-card { padding: 20px !important; }
+  h1 { font-size: 1.75rem !important; }
+}
+
+/* Hero Section */
+.hero-bg {
+  background: var(--metal-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(96,165,250,0.1), transparent 70%),
+              radial-gradient(circle at bottom left, rgba(96,165,250,0.05), transparent 70%);
+  pointer-events: none;
+}
+
+/* Navigation */
+nav a {
+  color: var(--metal-text-secondary);
+  text-decoration: none;
+  margin-right: 24px;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--metal-text);
+}

@@ -1,0 +1,70 @@
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.search-box {
+  grid-column: 1;
+}
+
+.category-filter {
+  grid-column: 2;
+}
+
+.price-filter {
+  grid-column: 3;
+}
+
+.metal-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--metal-text-primary);
+  font-weight: 500;
+}
+
+.metal-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--metal-border);
+  border-radius: 0.5rem;
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.metal-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--metal-border);
+  border-radius: 0.5rem;
+  background: var(--metal-background-light);
+  color: var(--metal-text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.metal-button.primary {
+  background: var(--metal-primary);
+  color: white;
+  border-color: var(--metal-primary);
+}
+
+@media (max-width: 1024px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .search-box,
+  .category-filter,
+  .price-filter {
+    grid-column: 1;
+  }
+}
